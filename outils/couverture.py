@@ -53,10 +53,12 @@ PROMESSES = [
     "grandir pas à pas, sans te mettre en danger.",
 ]
 AVEC = (
-    "Tu suis Maman Akossiwa, gérante d’un bar-resto de 8 tables à Lomé, "
-    "semaine après semaine. Des mots simples, des calculs pas à pas, "
-    "66 exercices corrigés et 4 fiches à recopier dans ton cahier."
+    "Je suis Florence Tchantague, gérante du restaurant «\u00a0L’Essence des Saveurs\u00a0». "
+    "Dans ce guide, je partage avec toi ce que le terrain m’a appris. Tu suivras "
+    "Maman Akossiwa, gérante d’un bar-resto à Lomé, semaine après semaine : "
+    "des calculs simples, 66 exercices corrigés et 4 fiches à recopier."
 )
+SLOGAN = "Réussis ton bar-resto et construis ton avenir !"
 
 
 def epaisseur_dos(pages, papier):
@@ -146,7 +148,13 @@ def _quatrieme(x, y, w, h, fp):
     kente_bas = _png(f"kente4-bas-{w}.png", ill.svg_kente(_px(l_tot), _px(1.6 * u), 1))
     portrait = _png("portrait.png", ill.portrait(_px(24 * u)))
     puces = "".join(
-        f'<li><span class="coche">✔</span>{html.escape(p)}</li>' for p in PROMESSES
+        f'<li style="margin-bottom:{0.5 * u}in"><span style="display:inline-block;'
+        f" width:{2.6 * u}in; height:{2.6 * u}in; border-radius:50%;"
+        f" background:{ill.OR}; color:{ill.INDIGO}; text-align:center;"
+        f" font-size:{1.7 * u}in; line-height:{2.6 * u}in; font-weight:800;"
+        f' margin-right:{1.4 * u}in; vertical-align:middle">✔</span>'
+        f"{html.escape(p)}</li>"
+        for p in PROMESSES
     )
     return f"""
 <div style="position:absolute; left:{x - fp}in; top:{y - fp}in; width:{l_tot}in;
@@ -158,20 +166,30 @@ def _quatrieme(x, y, w, h, fp):
     <img src="file://{portrait}" style="float:right; width:{24 * u}in;
          height:{24 * u}in; margin:0 0 {2 * u}in {3 * u}in"/>
     <div class="accroche" style="font-weight:800; font-size:{5.2 * u}in;
-         line-height:1.15; color:{ill.TERRE}; margin-bottom:{3 * u}in">
+         line-height:1.15; color:{ill.TERRE}">
       {html.escape(ACCROCHE)}
     </div>
-    <p style="font-size:{2.45 * u}in; line-height:1.45; margin:0 0 {2.6 * u}in 0">
+    <div style="width:{30 * u}in; height:{0.7 * u}in; border-radius:{0.35 * u}in;
+         background:{ill.OR}; margin:{1.6 * u}in 0 {2.6 * u}in 0"></div>
+    <p style="font-size:{2.45 * u}in; line-height:1.45; margin:0 0 {3 * u}in 0">
       {html.escape(PRESENTATION)}</p>
-    <p class="accroche" style="font-weight:700; font-size:{2.6 * u}in;
-       color:{ill.INDIGO}; margin:0 0 {1.2 * u}in 0; clear:both">
-      Avec ce guide, tu vas apprendre à :</p>
-    <ul style="list-style:none; padding:0; margin:0 0 {2.6 * u}in 0;
-        font-size:{2.4 * u}in; line-height:1.4">{puces}</ul>
-    <div style="background:#FFFFFF; border-left:{0.9 * u}in solid {ill.ORANGE};
-         border-radius:{1 * u}in; padding:{2 * u}in {2.6 * u}in; font-size:{2.3 * u}in;
-         line-height:1.45; width:{w - 16 * u - 26 * u}in">
+    <div class="accroche" style="clear:both; display:inline-block;
+       background:{ill.INDIGO}; color:{ill.CREME}; font-weight:700;
+       font-size:{2.6 * u}in; padding:{0.9 * u}in {3 * u}in;
+       border-radius:{3 * u}in; margin:0 0 {2 * u}in 0">
+      Avec ce guide, tu vas apprendre à :</div>
+    <ul style="list-style:none; padding:0; margin:0 0 {2.4 * u}in 0;
+        font-size:{2.4 * u}in; line-height:1.35">{puces}</ul>
+    <div style="background:#FBE3A8; border:{0.3 * u}in solid {ill.OR};
+         border-radius:{2 * u}in; padding:{2.2 * u}in {3 * u}in;
+         font-size:{2.35 * u}in; line-height:1.45">
       {html.escape(AVEC)}</div>
+    <div class="accroche" style="margin-top:{2.8 * u}in; width:{50 * u}in;
+         font-weight:800; font-style:italic; font-size:{3.3 * u}in;
+         line-height:1.2; color:{ill.INDIGO}">
+      {html.escape(SLOGAN)}</div>
+    <div style="width:{34 * u}in; height:{0.6 * u}in; border-radius:{0.3 * u}in;
+         background:{ill.TERRE}; margin-top:{1.4 * u}in"></div>
   </div>
   <img src="file://{kente_bas}" style="position:absolute; left:0;
        top:{fp + h - haut_bandeau - 1.6 * u}in; width:{l_tot}in; height:{1.6 * u}in"/>

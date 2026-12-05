@@ -3,6 +3,7 @@
 ## À compléter
 - [x] **Noms des auteurs** : Florence Tchantague et Loïc Lauréote (liste `AUTEURS` dans `outils/build_epub.py`). Ils apparaissent sur la couverture, la page de titre, le copyright et dans les métadonnées.
 - [ ] **À propos des auteurs** : remplacer les deux `[À COMPLÉTER]` (fonction `page_a_propos` dans `outils/build_epub.py`). Vérifier aussi que « je » dans l’introduction et le mot « autrice » du cahier des charges conviennent à deux auteurs.
+- [ ] **Quatrième de couverture** : vérifier le texte de présentation « Je suis Florence Tchantague, gérante du restaurant « L’Essence des Saveurs »… » (constante `AVEC` dans `outils/couverture.py`).
 - [ ] **Éditeur** : `[À COMPLÉTER]`, et ISBN (facultatif).
 - [x] **Couverture** : illustrée et africanisée (scène de maquis « Chez Maman Akossiwa », bandes kente, wax). Générée par `outils/couverture.py` et `outils/illustration.py`. À faire relire par les auteurs ; une illustratrice locale peut la remplacer plus tard.
 
