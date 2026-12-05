@@ -75,26 +75,51 @@ def _px(pouces):
 
 POLICES = """
 body { margin: 0; font-family: "Lato", sans-serif; }
-.titre, .badge, .bandeau, .accroche, .tranche { font-family: "Montserrat", sans-serif; }
+.titre, .badge, .bandeau, .accroche, .tranche, .pilule, .slogan {
+  font-family: "Montserrat", sans-serif; }
 """
+
+ROUGE_FONCE = "#8E0B20"
+
+
+def _kente(nom, largeur, hauteur, decalage=0):
+    return _png(nom, ill.svg_kente_riche(_px(largeur), _px(hauteur), decalage))
+
+
+def _trait(nom, largeur, hauteur, couleur):
+    return _png(nom, ill.svg_trait(_px(largeur), _px(hauteur), couleur))
+
+
+def _coche(u, fond, couleur, taille=3.2):
+    """Pastille ronde avec une coche."""
+    return (
+        f'<span style="display:inline-block; width:{taille * u}in; height:{taille * u}in;'
+        f" border-radius:50%; background:{fond}; color:{couleur}; text-align:center;"
+        f" font-size:{taille * 0.62 * u}in; line-height:{taille * u}in; font-weight:900;"
+        f' margin-right:{1.2 * u}in; vertical-align:middle">✓</span>'
+    )
 
 
 def _face(x, y, w, h, fp):
     """Face avant. (x, y) : coin du format fini ; fp : fond perdu (haut, droite, bas)."""
     u = w / 100  # unité relative : 1 % de la largeur
-    haut_kente = 5.2 * u
-    haut_bandeau = 11 * u
-    debut_illus = 41 * u
+    haut_kente = 6.5 * u
+    haut_bandeau = 12.5 * u
+    debut_illus = 53 * u
     l_tot = w + fp
     h_illus = h - debut_illus - haut_bandeau + 0.02
-    illus = _png(
-        f"scene-{w}x{h}.png", ill.scene(_px(l_tot), _px(h_illus), True, ill.CREME)
+    illus = _png(f"scene-face-{w}x{h}.png", ill.scene_face(_px(l_tot), _px(h_illus)))
+    kente = _kente(f"kente-{w}.png", l_tot, haut_kente + fp)
+    toque = _png("toque.png", ill.svg_toque(_px(15 * u)))
+    trait = _trait(f"trait-or-{w}.png", 44 * u, 2.2 * u, ill.OR)
+    auteurs = " <span style='color:{0}'>•</span> ".format(ill.OR).join(
+        f"{html.escape(p)} <b>{html.escape(n.upper())}</b>"
+        for p, n in (a.split(" ", 1) for a in AUTEURS)
     )
-    kente = _png(f"kente-{w}.png", ill.svg_kente(_px(l_tot), _px(haut_kente + fp)))
-    kente_bas = _png(f"kente-bas-{w}.png", ill.svg_kente(_px(l_tot), _px(1.6 * u), 3))
-    auteurs = " <span class='point'>•</span> ".join(html.escape(a) for a in AUTEURS)
-    titre = "".join(
-        f'<div class="l{i}">{html.escape(t)}</div>' for i, t in enumerate(TITRE_LIGNES)
+    titre = "".join(f"<div>{html.escape(t)}</div>" for t in TITRE_LIGNES[:-1])
+    atouts = " ".join(
+        f'<span style="color:{ill.OR}">✓</span>&#160;{t}&#160;&#160;'
+        for t in ("Conseils pratiques", "Exemples concrets", "Outils de gestion")
     )
     return f"""
 <div style="position:absolute; left:{x}in; top:{y - fp}in; width:{l_tot}in;
@@ -103,33 +128,66 @@ def _face(x, y, w, h, fp):
        top:{fp + debut_illus}in; width:{l_tot}in; height:{h_illus}in"/>
   <img src="file://{kente}" style="position:absolute; left:0; top:0;
        width:{l_tot}in; height:{haut_kente + fp}in"/>
-  <div class="titre" style="position:absolute; left:{6 * u}in; width:{w - 12 * u}in;
-       top:{fp + haut_kente + 3.2 * u}in; text-align:center; line-height:1.02;
-       font-weight:800; color:{ill.INDIGO}">
-    <div style="font-size:{8.6 * u}in">{titre}</div>
+  <div style="position:absolute; left:0; width:{w}in; top:{fp + haut_kente - 2.6 * u}in;
+       text-align:center">
+    <span class="pilule" style="display:inline-block; background:{ill.INDIGO};
+          color:#FFFFFF; border:{0.5 * u}in solid {ill.OR}; border-radius:{4 * u}in;
+          padding:{0.9 * u}in {4 * u}in; font-size:{2.7 * u}in; font-weight:500;
+          letter-spacing:0.01em">
+      <span style="color:{ill.OR}">—</span>&#160; {auteurs} &#160;<span
+        style="color:{ill.OR}">—</span></span>
   </div>
-  <div style="position:absolute; left:{10 * u}in; width:{w - 20 * u}in;
-       top:{fp + haut_kente + 30.4 * u}in; text-align:center; font-style:italic;
-       font-size:{2.9 * u}in; line-height:1.3; color:#5A3A22">
+  <img src="file://{toque}" style="position:absolute; left:{4.5 * u}in;
+       top:{fp + haut_kente + 6.5 * u}in; width:{15 * u}in; height:{15 * u}in;
+       transform:rotate(-14deg)"/>
+  <div class="titre" style="position:absolute; left:{14 * u}in; width:{w - 20 * u}in;
+       top:{fp + haut_kente + 5.6 * u}in; text-align:center; line-height:1.0;
+       font-weight:900; color:{ill.INDIGO}; font-size:{9.6 * u}in;
+       letter-spacing:-0.01em">{titre}</div>
+  <div class="titre" style="position:absolute; left:{8 * u}in; width:{w - 16 * u}in;
+       top:{fp + haut_kente + 25.6 * u}in; height:{12.6 * u}in;
+       background:linear-gradient({ROUGE_FONCE}, {ill.ROUGE} 30%, {ill.ROUGE} 70%,
+       {ROUGE_FONCE}); border-radius:{2.4 * u}in; box-shadow:{0.6 * u}in {0.8 * u}in 0
+       {ROUGE_FONCE}; text-align:center; color:#FFFFFF; font-weight:900;
+       font-style:italic; font-size:{9.4 * u}in; line-height:{12 * u}in;
+       letter-spacing:-0.01em">{html.escape(TITRE_LIGNES[-1])}</div>
+  <div style="position:absolute; left:{8 * u}in; width:{w - 16 * u}in;
+       top:{fp + haut_kente + 40.6 * u}in; text-align:center; font-style:italic;
+       font-weight:900; font-size:{3.1 * u}in; line-height:1.25; color:{ill.INDIGO}">
     {SOUS_TITRE_COUVERTURE}
   </div>
-  <div class="badge" style="position:absolute; left:{4 * u}in;
-       top:{fp + debut_illus + 5 * u}in; width:{24 * u}in; height:{24 * u}in;
-       border-radius:50%; background:{ill.TERRE}; color:#FFFFFF;
-       border:{0.8 * u}in solid {ill.OR}; text-align:center;
-       transform:rotate(-8deg); box-sizing:border-box">
-    <div style="padding-top:{5.6 * u}in; font-weight:800; font-size:{2.7 * u}in;
-         line-height:1.05">66 exercices<br/>corrigés</div>
-    <div style="font-weight:600; font-size:{2 * u}in; margin-top:{0.8 * u}in;
-         line-height:1.1; color:{ill.CREME}">+ 4 fiches<br/>à recopier</div>
+  <img src="file://{trait}" style="position:absolute; left:{28 * u}in;
+       top:{fp + haut_kente + 49.4 * u}in; width:{44 * u}in; height:{2.2 * u}in"/>
+  <div class="badge" style="position:absolute; left:{3 * u}in;
+       top:{fp + debut_illus + 9 * u}in; width:{25 * u}in; height:{25 * u}in;
+       border-radius:50%; background:radial-gradient(circle at 40% 35%, #E8323F,
+       {ill.ROUGE} 55%, {ROUGE_FONCE}); color:#FFFFFF;
+       border:{1.1 * u}in solid {ill.OR}; box-shadow:0 0 0 {0.4 * u}in {ROUGE_FONCE};
+       text-align:center; transform:rotate(-6deg); box-sizing:border-box">
+    <div style="padding-top:{2.6 * u}in; color:{ill.JAUNE}; font-size:{2.4 * u}in;
+         letter-spacing:0.1em">★★★</div>
+    <div style="font-weight:900; font-size:{3 * u}in; line-height:1.05">
+      66 exercices<br/>corrigés</div>
+    <div style="font-weight:800; font-size:{2.6 * u}in; margin-top:{0.6 * u}in;
+         line-height:1.1; color:{ill.JAUNE}">+ 4 fiches<br/>à recopier</div>
   </div>
-  <img src="file://{kente_bas}" style="position:absolute; left:0;
-       top:{fp + h - haut_bandeau - 1.6 * u}in; width:{l_tot}in; height:{1.6 * u}in"/>
+  <div class="bandeau" style="position:absolute; left:{26 * u}in;
+       top:{fp + h - haut_bandeau - 5.4 * u}in; width:{w}in; height:{5.6 * u}in;
+       background:{ill.INDIGO}; border-top:{0.6 * u}in solid {ill.OR};
+       transform:skewX(-18deg); transform-origin:0 100%"></div>
+  <div class="bandeau" style="position:absolute; left:{27 * u}in;
+       top:{fp + h - haut_bandeau - 4.6 * u}in; width:{w - 27 * u}in;
+       text-align:center; color:#FFFFFF; font-style:italic; font-weight:700;
+       font-size:{2.1 * u}in; line-height:{4.6 * u}in; white-space:nowrap">
+    {atouts}</div>
   <div class="bandeau" style="position:absolute; left:0; top:{fp + h - haut_bandeau}in;
-       width:{l_tot}in; height:{haut_bandeau + fp}in; background:{ill.INDIGO}">
-    <div style="padding-top:{3.2 * u}in; padding-right:{fp}in; text-align:center;
-         color:{ill.CREME}; font-weight:600; font-size:{3.3 * u}in; letter-spacing:0.02em">
-      {auteurs}
+       width:{l_tot}in; height:{haut_bandeau + fp}in; background:{ill.INDIGO};
+       border-top:{0.5 * u}in solid {ill.OR}">
+    <div style="padding:{2.6 * u}in {fp + 6 * u}in 0 {6 * u}in; text-align:center;
+         color:#FFFFFF; font-weight:700; font-size:{2.5 * u}in; line-height:1.35">
+      Un guide <span style="color:{ill.OR}">pratique</span> destiné aux
+      <span style="color:{ill.OR}">entrepreneurs</span>,<br/>gérants et propriétaires
+      de bars-restaurants d’<span style="color:{ill.OR}">Afrique de l’Ouest</span>.
     </div>
   </div>
 </div>
@@ -139,48 +197,68 @@ def _face(x, y, w, h, fp):
 def _quatrieme(x, y, w, h, fp):
     """Quatrième de couverture. Le coin bas droit reste libre pour le code-barres."""
     u = w / 100
-    haut_kente = 5.2 * u
-    haut_bandeau = 11 * u
+    haut_kente = 6.5 * u
     l_tot = w + fp
-    kente = _png(f"kente4-{w}.png", ill.svg_kente(_px(l_tot), _px(haut_kente + fp), 5))
-    kente_bas = _png(f"kente4-bas-{w}.png", ill.svg_kente(_px(l_tot), _px(1.6 * u), 1))
-    portrait = _png("portrait.png", ill.portrait(_px(24 * u)))
+    kente = _kente(f"kente4-{w}.png", l_tot, haut_kente + fp, 3)
+    kente_bas = _kente(f"kente4-bas-{w}.png", l_tot, haut_kente + fp, 5)
+    portrait = _png("portrait.png", ill.portrait(_px(25 * u)))
+    afrique = _png("afrique.png", ill.svg_afrique(_px(20 * u)))
+    trait_or = _trait(f"trait4-or-{w}.png", 48 * u, 2.4 * u, ill.OR)
+    trait_rouge = _trait(f"trait4-rouge-{w}.png", 52 * u, 2.4 * u, ill.ROUGE)
     puces = "".join(
-        f'<li><span class="coche">✔</span>{html.escape(p)}</li>' for p in PROMESSES
+        f'<li style="margin-bottom:{0.6 * u}in">{_coche(u, ill.OR, ill.INDIGO)}'
+        f"{html.escape(p[0].upper() + p[1:])}</li>"
+        for p in PROMESSES
+    )
+    mots = "".join(
+        f'<td style="padding:0 {4 * u}in {0.4 * u}in 0"><span style="color:{ill.ROUGE};'
+        f' font-weight:900">✓</span>&#160;{m}</td>' + ("</tr><tr>" if i == 1 else "")
+        for i, m in enumerate(("Gestion", "Rentabilité", "Développement", "Réussite"))
     )
     return f"""
 <div style="position:absolute; left:{x - fp}in; top:{y - fp}in; width:{l_tot}in;
             height:{h + 2 * fp}in; background:{ill.CREME}; overflow:hidden">
   <img src="file://{kente}" style="position:absolute; left:0; top:0;
        width:{l_tot}in; height:{haut_kente + fp}in"/>
-  <div style="position:absolute; left:{fp + 8 * u}in; width:{w - 16 * u}in;
-       top:{fp + haut_kente + 6 * u}in; color:#2B2118">
-    <img src="file://{portrait}" style="float:right; width:{24 * u}in;
-         height:{24 * u}in; margin:0 0 {2 * u}in {3 * u}in"/>
-    <div class="accroche" style="font-weight:800; font-size:{5.2 * u}in;
-         line-height:1.15; color:{ill.TERRE}; margin-bottom:{3 * u}in">
-      {html.escape(ACCROCHE)}
-    </div>
-    <p style="font-size:{2.45 * u}in; line-height:1.45; margin:0 0 {2.6 * u}in 0">
+  <img src="file://{kente_bas}" style="position:absolute; left:0;
+       top:{fp + h - haut_kente}in; width:{l_tot}in; height:{haut_kente + fp}in"/>
+  <div style="position:absolute; right:{6 * u}in; top:{fp + haut_kente + 3.5 * u}in;
+       width:{25 * u}in; height:{25 * u}in; border-radius:50%; background:{ill.JAUNE};
+       box-shadow:0 0 0 {0.7 * u}in {ill.OR}">
+    <img src="file://{portrait}" style="width:{25 * u}in; height:{25 * u}in"/></div>
+  <div class="accroche" style="position:absolute; left:{fp + 7 * u}in;
+       top:{fp + haut_kente + 5 * u}in; width:{62 * u}in; font-weight:900;
+       white-space:nowrap; font-size:{4.3 * u}in; line-height:1.12; color:{ill.ROUGE}; text-align:center">
+    Ton bar est plein…<br/>mais ta poche est vide ?</div>
+  <img src="file://{trait_or}" style="position:absolute; left:{fp + 12 * u}in;
+       top:{fp + haut_kente + 17.5 * u}in; width:{48 * u}in; height:{2.4 * u}in"/>
+  <div style="position:absolute; left:{fp + 7 * u}in; width:{w - 14 * u}in;
+       top:{fp + haut_kente + 24 * u}in; color:#2B2118">
+    <p style="font-size:{2.4 * u}in; line-height:1.4; margin:0 0 {2 * u}in 0; width:{w - 42 * u}in">
       {html.escape(PRESENTATION)}</p>
-    <p class="accroche" style="font-weight:700; font-size:{2.6 * u}in;
-       color:{ill.INDIGO}; margin:0 0 {1.2 * u}in 0; clear:both">
-      Avec ce guide, tu vas apprendre à :</p>
-    <ul style="list-style:none; padding:0; margin:0 0 {2.6 * u}in 0;
-        font-size:{2.4 * u}in; line-height:1.4">{puces}</ul>
-    <div style="background:#FFFFFF; border-left:{0.9 * u}in solid {ill.ORANGE};
-         border-radius:{1 * u}in; padding:{2 * u}in {2.6 * u}in; font-size:{2.3 * u}in;
-         line-height:1.45; width:{w - 16 * u - 26 * u}in">
+    <div class="pilule" style="display:inline-block; background:{ill.INDIGO};
+         color:#FFFFFF; font-weight:800; font-size:{2.7 * u}in;
+         border-radius:{3 * u}in; padding:{0.9 * u}in {3.4 * u}in;
+         margin-bottom:{1.4 * u}in">Avec ce guide, tu vas apprendre à :</div>
+    <ul style="list-style:none; padding:0; margin:0 0 {2.4 * u}in 0;
+        font-size:{2.45 * u}in; line-height:1.3">{puces}</ul>
+    <div style="background:linear-gradient(#FCE29A, #F9D36B); border-radius:{2 * u}in;
+         padding:{1.6 * u}in {3 * u}in; font-size:{2.35 * u}in; line-height:1.4;
+         text-align:center; color:#2B2118; box-shadow:0 {0.4 * u}in 0 {ill.OR}">
       {html.escape(AVEC)}</div>
   </div>
-  <img src="file://{kente_bas}" style="position:absolute; left:0;
-       top:{fp + h - haut_bandeau - 1.6 * u}in; width:{l_tot}in; height:{1.6 * u}in"/>
-  <div class="bandeau" style="position:absolute; left:0; top:{fp + h - haut_bandeau}in;
-       width:{l_tot}in; height:{haut_bandeau + fp}in; background:{ill.INDIGO}">
-    <div style="padding:{3.8 * u}in 0 0 {fp + 8 * u}in; color:{ill.OR};
-         font-weight:700; font-size:{2.4 * u}in; letter-spacing:0.08em">
-      GESTION • AFRIQUE DE L’OUEST • TOGO</div>
-  </div>
+  <div class="slogan" style="position:absolute; left:{fp + 7 * u}in;
+       top:{fp + h - haut_kente - 24 * u}in; width:{62 * u}in; font-weight:900;
+       font-style:italic; font-size:{4.4 * u}in; line-height:1.15;
+       color:{ill.INDIGO}">Réussis ton bar-resto<br/>et construis ton avenir !</div>
+  <img src="file://{trait_rouge}" style="position:absolute; left:{fp + 7 * u}in;
+       top:{fp + h - haut_kente - 13.4 * u}in; width:{52 * u}in; height:{2.4 * u}in"/>
+  <div class="slogan" style="position:absolute; left:{fp + 9 * u}in;
+       top:{fp + h - haut_kente - 10 * u}in; font-weight:700; font-size:{2.3 * u}in;
+       line-height:1.25; color:#2B2118"><table style="border-collapse:collapse;
+       font-size:inherit"><tr>{mots}</tr></table></div>
+  <img src="file://{afrique}" style="position:absolute; left:{fp + 73 * u}in;
+       top:{fp + h - haut_kente - 31 * u}in; width:{18 * u}in; height:{18 * u}in"/>
 </div>
 """
 
@@ -190,7 +268,7 @@ def _tranche(x, y, epaisseur, h, fp, pages):
     kente_h = 0.9
     kente = _png(
         f"kente-tranche-{epaisseur:.3f}.png",
-        ill.svg_kente(_px(kente_h + fp), _px(epaisseur), 2),
+        ill.svg_kente_riche(_px(kente_h + fp), _px(epaisseur), 2),
     )
     texte = ""
     if pages >= 79:
@@ -200,12 +278,13 @@ def _tranche(x, y, epaisseur, h, fp, pages):
   <div class="tranche" style="position:absolute; left:{epaisseur}in;
        top:{fp + kente_h + 0.25}in; width:{long_texte}in; height:{epaisseur}in;
        transform-origin:0 0; transform:rotate(90deg);
-       display:flex; align-items:center; justify-content:space-between;
-       color:{ill.CREME}; white-space:nowrap">
-    <span style="font-weight:800; font-size:{taille}in">Gérer et rentabiliser
+       display:flex; align-items:center; justify-content:center; gap:0.18in;
+       color:#FFFFFF; white-space:nowrap">
+    <span style="font-weight:900; font-size:{taille}in">Gérer et rentabiliser
       son bar-resto</span>
-    <span style="font-weight:600; font-size:{taille * 0.78}in; color:{ill.OR}">
-      F. Tchantague • L. Lauréote</span>
+    <span style="color:{ill.OR}; font-size:{taille * 0.8}in">◆</span>
+    <span style="font-weight:600; font-size:{taille * 0.8}in; color:{ill.OR}">
+      F. TCHANTAGUE • L. LAURÉOTE</span>
   </div>"""
     return f"""
 <div style="position:absolute; left:{x}in; top:{y - fp}in; width:{epaisseur}in;
