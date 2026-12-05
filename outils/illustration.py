@@ -246,10 +246,14 @@ def _guirlande(x1, x2, y, creux):
     return "".join(s)
 
 
-def _akossiwa(x, y):
-    """Maman Akossiwa en buste ; le centre de son visage est en (x, y)."""
+def _akossiwa(x, y, bras="cahier", echelle=1.0):
+    """Maman Akossiwa en buste ; le centre de son visage est en (x, y).
+
+    bras : « cahier » (elle écrit dans son cahier) ou « croises » (bras croisés).
+    """
+    mains = _bras_cahier() if bras == "cahier" else _bras_croises()
     return f"""
-<g transform="translate({x} {y})">
+<g transform="translate({x} {y}) scale({echelle})">
   <!-- corps en pagne wax -->
   <path d="M-150 560 L-140 260 Q-130 150 0 125 Q130 150 140 260 L150 560 Z"
         fill="url(#wax-robe)"/>
@@ -295,7 +299,13 @@ def _akossiwa(x, y):
         stroke-width="5"/>
   <path d="M-10 -140 C-70 -215 30 -238 40 -160 M10 -146 C40 -230 130 -190 70 -128"
         fill="none" stroke="#B85A1A" stroke-width="5"/>
-  <!-- bras et cahier -->
+  {mains}
+</g>
+"""
+
+
+def _bras_cahier():
+    return f"""
   <path d="M-140 260 Q-160 380 -95 430 L-70 400 Q-110 360 -100 270 Z" fill="url(#wax-robe)"
         stroke="{INDIGO}" stroke-width="4"/>
   <path d="M140 260 Q165 380 95 430 L70 400 Q110 360 100 270 Z" fill="url(#wax-robe)"
@@ -327,7 +337,22 @@ def _akossiwa(x, y):
         stroke-linecap="round"/>
   <line x1="84" y1="404" x2="90" y2="396" stroke="#24140C" stroke-width="5"
         stroke-linecap="round"/>
-</g>
+"""
+
+
+def _bras_croises():
+    return f"""
+  <path d="M-140 258 Q-172 340 -138 412 L-96 398 Q-118 336 -102 270 Z"
+        fill="url(#wax-robe)" stroke="{INDIGO}" stroke-width="4"/>
+  <path d="M140 258 Q172 340 138 412 L96 398 Q118 336 102 270 Z"
+        fill="url(#wax-robe)" stroke="{INDIGO}" stroke-width="4"/>
+  <ellipse cx="118" cy="352" rx="26" ry="21" fill="{PEAU}"/>
+  <rect x="-150" y="338" width="268" height="66" rx="33" fill="url(#wax-robe)"
+        stroke="{INDIGO}" stroke-width="5" transform="rotate(-7 -16 371)"/>
+  <ellipse cx="-122" cy="384" rx="26" ry="21" fill="{PEAU}"/>
+  <path d="M-108 372 l0 26" stroke="{OR}" stroke-width="8" stroke-linecap="round"/>
+  <rect x="-118" y="362" width="268" height="66" rx="33" fill="url(#wax-robe)"
+        stroke="{INDIGO}" stroke-width="5" transform="rotate(7 16 395)"/>
 """
 
 
@@ -504,6 +529,205 @@ def portrait(cote):
         + _akossiwa(330, 520)
         + "</g>"
         f'<circle cx="330" cy="490" r="250" fill="none" stroke="{OR}" stroke-width="14"/>'
+        "</svg>"
+    )
+
+
+# --- Couverture (style « affiche ») -------------------------------------------
+
+ROUGE = "#C8102E"
+JAUNE = "#F7C531"
+NOIR = "#1B1B1B"
+
+# Kente des couvertures : blocs plus riches et plus contrastés que l’ornement
+# intérieur (fond, motif, couleur principale, couleur secondaire).
+KENTE_RICHE = [
+    (ROUGE, "losanges", JAUNE, VERT),
+    (JAUNE, "rayures", ROUGE, VERT),
+    (VERT, "chevrons", JAUNE, ROUGE),
+    (NOIR, "damier", JAUNE, ROUGE),
+    (BLEU, "losanges", JAUNE, ROUGE),
+    (JAUNE, "chevrons", VERT, NOIR),
+    (ROUGE, "rayures", JAUNE, NOIR),
+    (VERT, "losanges", ROUGE, JAUNE),
+]
+
+
+def _bloc_kente_riche(x, h, l, fond, motif, c1, c2):
+    s = [f'<rect x="{x:.2f}" y="0" width="{l + 0.5:.2f}" height="{h}" fill="{fond}"/>']
+    if motif == "losanges":
+        cx, cy = x + l / 2, h / 2
+        for r, c in [(0.42, c1), (0.3, c2), (0.18, c1), (0.08, fond)]:
+            s.append(
+                f'<polygon points="{cx:.2f},{cy - h * r:.2f} {cx + l * r:.2f},{cy:.2f} '
+                f'{cx:.2f},{cy + h * r:.2f} {cx - l * r:.2f},{cy:.2f}" fill="{c}"/>'
+            )
+    elif motif == "rayures":
+        for i in range(6):
+            c = c1 if i % 2 == 0 else c2
+            s.append(
+                f'<rect x="{x + l * (0.06 + i * 0.16):.2f}" y="{h * 0.1:.2f}" '
+                f'width="{l * 0.08:.2f}" height="{h * 0.8:.2f}" fill="{c}"/>'
+            )
+    elif motif == "chevrons":
+        for j, c in enumerate((c1, c2, c1)):
+            pts = []
+            for i in range(5):
+                yy = h * (0.2 + j * 0.3) + (h * 0.12 if i % 2 else -h * 0.04)
+                pts.append(f"{x + l * i / 4:.2f},{yy:.2f}")
+            s.append(
+                f'<polyline points="{" ".join(pts)}" fill="none" stroke="{c}" '
+                f'stroke-width="{h * 0.1:.2f}" stroke-linejoin="miter"/>'
+            )
+    elif motif == "damier":
+        n = 4
+        c = h / n
+        for i in range(int(l / c) + 1):
+            for j in range(n):
+                if (i + j) % 2 == 0:
+                    coul = c1 if (i // 2 + j) % 2 == 0 else c2
+                    s.append(
+                        f'<rect x="{x + i * c:.2f}" y="{j * c:.2f}" '
+                        f'width="{min(c, x + l - (x + i * c)):.2f}" height="{c:.2f}" '
+                        f'fill="{coul}"/>'
+                    )
+    s.append(
+        f'<rect x="{x:.2f}" y="0" width="{l * 0.04:.2f}" height="{h}" fill="{JAUNE}"/>'
+    )
+    return "".join(s)
+
+
+def svg_kente_riche(largeur, hauteur, decalage=0):
+    """Bande kente colorée des couvertures (rouge, or, vert, noir, bleu)."""
+    l = hauteur * 1.5
+    morceaux = []
+    i, x = decalage, 0.0
+    while x < largeur:
+        fond, motif, c1, c2 = KENTE_RICHE[i % len(KENTE_RICHE)]
+        morceaux.append(_bloc_kente_riche(x, hauteur, l, fond, motif, c1, c2))
+        x += l
+        i += 1
+    liseres = (
+        f'<rect x="0" y="0" width="{largeur}" height="{hauteur * 0.05:.2f}" '
+        f'fill="{NOIR}"/><rect x="0" y="{hauteur * 0.95:.2f}" width="{largeur}" '
+        f'height="{hauteur * 0.05:.2f}" fill="{NOIR}"/>'
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" '
+        f'viewBox="0 0 {largeur} {hauteur}">' + "".join(morceaux) + liseres + "</svg>"
+    )
+
+
+def _plante_en_pot(x, y, echelle=1.0):
+    """Palmier nain dans un pot en terre cuite ; le pied du pot est en (x, y)."""
+    s = [f'<g transform="translate({x} {y}) scale({echelle})">']
+    feuille = "M0 0 C40 -30 110 -36 170 0 C120 -6 60 -4 0 0 Z"
+    for angle, couleur in [
+        (-160, "#2A6B3A"),
+        (-135, "#3C8D4E"),
+        (-110, "#4FA35F"),
+        (-90, "#2A6B3A"),
+        (-70, "#4FA35F"),
+        (-45, "#3C8D4E"),
+        (-20, "#2A6B3A"),
+    ]:
+        s.append(
+            f'<path d="{feuille}" fill="{couleur}" '
+            f'transform="translate(0 -150) rotate({angle})"/>'
+        )
+    s.append('<rect x="-6" y="-152" width="12" height="60" fill="#5A321B"/>')
+    s.append('<path d="M-70 -110 L70 -110 L52 0 L-52 0 Z" fill="#C8622E"/>')
+    s.append('<rect x="-78" y="-126" width="156" height="24" rx="6" fill="#A94E22"/>')
+    s.append("</g>")
+    return "".join(s)
+
+
+def scene_face(largeur, hauteur):
+    """Scène de la 1re de couverture : Maman Akossiwa, bras croisés, devant son maquis."""
+    corps = [DEFS]
+    corps.append('<rect x="-400" y="-1000" width="2000" height="1000" fill="#FFE3A3"/>')
+    corps.append('<rect x="-400" y="-1" width="2000" height="1001" fill="url(#ciel)"/>')
+    corps.append('<circle cx="480" cy="300" r="320" fill="url(#halo)"/>')
+    corps.append(
+        '<path d="M-400 700 Q0 600 300 660 T900 640 T1600 650 L1600 1300 '
+        'L-400 1300 Z" fill="#E59A5A" opacity="0.8"/>'
+    )
+    corps.append('<rect x="-400" y="790" width="2000" height="600" fill="#D9925E"/>')
+    corps.append(_palmier(40, 840, 1.3, 1))
+    corps.append(
+        '<g transform="translate(330 175) scale(0.78)">'
+        + _maquis()
+        + _guirlande(470, 1230, 330, 26)
+        + _guirlande(1230, 1600, 330, 14)
+        + _table_et_chaises()
+        + "</g>"
+    )
+    corps.append(_plante_en_pot(140, 960, 1.15))
+    corps.append(_akossiwa(480, 385, "croises", 1.3))
+    rapport = hauteur / largeur
+    if 1200 * rapport >= 1000:
+        vb_l, vb_h = 1200, 1200 * rapport
+        vb_x, vb_y = 0, 1000 - vb_h
+    else:
+        vb_l, vb_h = 1000 / rapport, 1000
+        vb_x, vb_y = 600 - vb_l / 2, 0
+    # Fondu crème en haut : la scène se raccorde au fond du titre.
+    corps.append(
+        '<linearGradient id="fondu" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{CREME}" stop-opacity="1"/>'
+        f'<stop offset="1" stop-color="{CREME}" stop-opacity="0"/></linearGradient>'
+        f'<rect x="-400" y="{vb_y - 1:.1f}" width="2000" height="90" fill="url(#fondu)"/>'
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" '
+        f'viewBox="{vb_x:.1f} {vb_y:.1f} {vb_l:.1f} {vb_h:.1f}">'
+        + "".join(corps)
+        + "</svg>"
+    )
+
+
+def svg_toque(cote, couleur=OR):
+    """Toque de chef au trait."""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{cote}" height="{cote}" '
+        'viewBox="0 0 100 100"><g fill="#FFFFFF" stroke="' + couleur + '" '
+        'stroke-width="5" stroke-linejoin="round">'
+        '<path d="M28 62 C10 60 6 36 24 30 C26 12 50 6 58 20 C70 8 94 18 86 38 '
+        'C98 48 88 66 74 62 Z"/>'
+        '<path d="M28 62 L30 84 L72 84 L74 62 Z"/>'
+        '<path d="M32 72 L70 72" fill="none"/></g></svg>'
+    )
+
+
+def svg_trait(largeur, hauteur, couleur):
+    """Coup de pinceau en croissant, pour souligner un titre."""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" '
+        'viewBox="0 0 200 20" preserveAspectRatio="none">'
+        f'<path d="M2 16 Q100 -4 198 8 Q100 4 2 16 Z" fill="{couleur}"/></svg>'
+    )
+
+
+CONTOUR_AFRIQUE = (
+    "M30 5 L42 3 L55 6 L62 10 L70 12 L76 17 L80 22 L84 31 L90 40 L101 43 "
+    "L97 52 L89 62 L85 72 L82 81 L77 89 L71 97 L63 104 L55 106 L50 100 L47 88 "
+    "L44 76 L44 66 L40 58 L37 51 L30 48 L20 49 L12 46 L6 40 L2 32 L4 22 L12 14 "
+    "L20 8 Z"
+)
+
+
+def svg_afrique(cote):
+    """Carte stylisée de l’Afrique, entourée d’un anneau doré."""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{cote}" height="{cote}" '
+        'viewBox="-14 -8 130 124">'
+        f'<path d="{CONTOUR_AFRIQUE}" fill="{INDIGO}"/>'
+        f'<ellipse cx="93" cy="84" rx="4" ry="9" fill="{INDIGO}" '
+        'transform="rotate(20 93 84)"/>'
+        f'<path d="M-8 70 Q50 30 112 50" fill="none" stroke="{OR}" stroke-width="5" '
+        'stroke-linecap="round"/>'
+        f'<path d="M-8 70 Q20 96 70 92" fill="none" stroke="{OR}" stroke-width="3" '
+        'stroke-linecap="round" opacity="0.8"/>'
         "</svg>"
     )
 
