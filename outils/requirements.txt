@@ -1,0 +1,5 @@
+weasyprint>=60
+markdown
+pillow
+pypdf
+cairosvg
