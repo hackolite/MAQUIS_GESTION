@@ -2,16 +2,21 @@
 import html
 import os
 import re
+import shutil
 import sys
 import uuid
 import zipfile
 from datetime import datetime, timezone
 
 import markdown
-from PIL import Image, ImageDraw, ImageFont
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "gerer-et-rentabiliser-son-bar-resto.epub")
+DOSSIER_KINDLE = os.path.join(RACINE, "publication", "kindle")
+SORTIE_KINDLE = os.path.join(
+    DOSSIER_KINDLE, "gerer-et-rentabiliser-son-bar-resto-kindle.epub"
+)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 TITRE = "Gérer et rentabiliser son bar-resto"
 SOUS_TITRE = (
@@ -322,35 +327,10 @@ def convertir(md_texte: str, prefixe_id: str):
 
 
 def creer_couverture(chemin: str) -> None:
-    largeur, hauteur = 1600, 2560
-    image = Image.new("RGB", (largeur, hauteur), (22, 58, 102))
-    dessin = ImageDraw.Draw(image)
-    dossier = "/usr/share/fonts/truetype/liberation/"
-    gras = ImageFont.truetype(dossier + "LiberationSerif-Bold.ttf", 150)
-    italique = ImageFont.truetype(dossier + "LiberationSerif-Italic.ttf", 70)
-    normal = ImageFont.truetype(dossier + "LiberationSans-Regular.ttf", 80)
-    creme = (250, 238, 214)
-    ocre = (240, 140, 40)
+    """Couverture illustrée (1600 × 2560 px), partagée avec la version Kindle."""
+    from couverture import couverture_kindle
 
-    def centrer(lignes, police, y, couleur, interligne):
-        for ligne in lignes:
-            boite = dessin.textbbox((0, 0), ligne, font=police)
-            x = (largeur - (boite[2] - boite[0])) // 2
-            dessin.text((x, y), ligne, font=police, fill=couleur)
-            y += interligne
-        return y
-
-    dessin.rectangle([80, 80, largeur - 80, hauteur - 80], outline=ocre, width=8)
-    y = centrer(["Gérer et", "rentabiliser", "son bar-resto"], gras, 520, creme, 190)
-    dessin.rectangle([largeur // 2 - 220, y + 60, largeur // 2 + 220, y + 72], fill=ocre)
-    lignes_st = [
-        "Le guide terrain pour gagner",
-        "vraiment sa vie avec son",
-        "bar-resto en Afrique de l’Ouest",
-    ]
-    centrer(lignes_st, italique, y + 180, creme, 100)
-    centrer(AUTEURS, normal, hauteur - 500, ocre, 110)
-    image.save(chemin, "JPEG", quality=90)
+    couverture_kindle(chemin)
 
 
 def page_copyright() -> str:
@@ -486,44 +466,8 @@ def entree_toc(fichier, titres):
     return (fichier, h1[2], enfants)
 
 
-def main():
-    fichiers = {}  # nom -> contenu
-    spine = []
-    entrees = []
-
-    fichiers["couverture.xhtml"] = page_couverture()
-    fichiers["titre.xhtml"] = page_titre()
-    fichiers["copyright.xhtml"] = page_copyright()
-    fichiers["avertissement.xhtml"] = page_avertissement()
-    spine += ["couverture.xhtml", "titre.xhtml", "copyright.xhtml",
-              "avertissement.xhtml", "nav.xhtml"]
-    entrees += [
-        ("titre.xhtml", "Page de titre", []),
-        ("copyright.xhtml", "Droits d’auteur", []),
-        ("avertissement.xhtml", "Avertissement", []),
-    ]
-
-    for nom, source in SOURCES:
-        with open(os.path.join(RACINE, source), encoding="utf-8") as f:
-            md_texte = f.read()
-        titre, corps, titres = convertir(md_texte, nom)
-        fichier = f"{nom}.xhtml"
-        fichiers[fichier] = xhtml(titre, f"<section>\n{corps}\n</section>")
-        spine.append(fichier)
-        entrees.append(entree_toc(fichier, titres))
-
-    fichiers["a-propos.xhtml"] = page_a_propos()
-    spine.append("a-propos.xhtml")
-    entrees.append(("a-propos.xhtml", "À propos des auteurs", []))
-
-    nav, ncx = construire_toc(entrees)
-    fichiers["nav.xhtml"] = nav
-    fichiers["toc.ncx"] = ncx
-    fichiers["style.css"] = CSS
-
-    couverture = os.path.join(RACINE, "outils", "couverture.jpg")
-    creer_couverture(couverture)
-
+def ecrire_epub(sortie, fichiers, spine, couverture):
+    """Écrit l’EPUB ; l’ordre de lecture (spine) peut omettre la page de couverture."""
     modifie = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     items = ['<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
              '<item id="css" href="style.css" media-type="text/css"/>',
@@ -567,8 +511,10 @@ def main():
         '<meta name="cover" content="couverture-img"/>\n'
         "</metadata>\n<manifest>\n" + "\n".join(items) + "\n</manifest>\n"
         f'<spine toc="ncx">{itemrefs}</spine>\n'
-        '<guide><reference type="cover" title="Couverture" href="couverture.xhtml"/>'
-        '<reference type="toc" title="Table des matières" href="nav.xhtml"/>'
+        "<guide>"
+        + ('<reference type="cover" title="Couverture" href="couverture.xhtml"/>'
+           if "couverture.xhtml" in spine else "")
+        +         '<reference type="toc" title="Table des matières" href="nav.xhtml"/>'
         '<reference type="text" title="Début" href="introduction.xhtml"/></guide>\n'
         "</package>\n"
     )
@@ -579,9 +525,9 @@ def main():
         'media-type="application/oebps-package+xml"/></rootfiles>\n</container>\n'
     )
 
-    if os.path.exists(SORTIE):
-        os.remove(SORTIE)
-    with zipfile.ZipFile(SORTIE, "w") as z:
+    if os.path.exists(sortie):
+        os.remove(sortie)
+    with zipfile.ZipFile(sortie, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip",
                    compress_type=zipfile.ZIP_STORED)
         z.writestr("META-INF/container.xml", container, zipfile.ZIP_DEFLATED)
@@ -589,7 +535,58 @@ def main():
         for nom, contenu in fichiers.items():
             z.writestr(f"OEBPS/{nom}", contenu, zipfile.ZIP_DEFLATED)
         z.write(couverture, "OEBPS/images/couverture.jpg", zipfile.ZIP_STORED)
-    print("EPUB écrit :", SORTIE)
+    print("EPUB écrit :", sortie)
+
+
+def main():
+    fichiers = {}  # nom -> contenu
+    spine = []
+    entrees = []
+
+    fichiers["couverture.xhtml"] = page_couverture()
+    fichiers["titre.xhtml"] = page_titre()
+    fichiers["copyright.xhtml"] = page_copyright()
+    fichiers["avertissement.xhtml"] = page_avertissement()
+    spine += ["couverture.xhtml", "titre.xhtml", "copyright.xhtml",
+              "avertissement.xhtml", "nav.xhtml"]
+    entrees += [
+        ("titre.xhtml", "Page de titre", []),
+        ("copyright.xhtml", "Droits d’auteur", []),
+        ("avertissement.xhtml", "Avertissement", []),
+    ]
+
+    for nom, source in SOURCES:
+        with open(os.path.join(RACINE, source), encoding="utf-8") as f:
+            md_texte = f.read()
+        titre, corps, titres = convertir(md_texte, nom)
+        fichier = f"{nom}.xhtml"
+        fichiers[fichier] = xhtml(titre, f"<section>\n{corps}\n</section>")
+        spine.append(fichier)
+        entrees.append(entree_toc(fichier, titres))
+
+    fichiers["a-propos.xhtml"] = page_a_propos()
+    spine.append("a-propos.xhtml")
+    entrees.append(("a-propos.xhtml", "À propos des auteurs", []))
+
+    nav, ncx = construire_toc(entrees)
+    fichiers["nav.xhtml"] = nav
+    fichiers["toc.ncx"] = ncx
+    fichiers["style.css"] = CSS
+
+    couverture = os.path.join(RACINE, "outils", "couverture.jpg")
+    creer_couverture(couverture)
+    ecrire_epub(SORTIE, fichiers, spine, couverture)
+
+    # Kindle : KDP déconseille une page HTML de couverture en plus de l’image
+    # de couverture (elle apparaîtrait en double). On la retire de cette version.
+    os.makedirs(DOSSIER_KINDLE, exist_ok=True)
+    fichiers_kindle = {n: c for n, c in fichiers.items() if n != "couverture.xhtml"}
+    fichiers_kindle["nav.xhtml"] = fichiers["nav.xhtml"].replace(
+        '<li><a epub:type="cover" href="couverture.xhtml">Couverture</a></li>', ""
+    )
+    spine_kindle = [n for n in spine if n != "couverture.xhtml"]
+    ecrire_epub(SORTIE_KINDLE, fichiers_kindle, spine_kindle, couverture)
+    shutil.copyfile(couverture, os.path.join(DOSSIER_KINDLE, "couverture-kindle.jpg"))
 
 
 if __name__ == "__main__":

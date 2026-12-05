@@ -4,7 +4,7 @@
 - [x] **Noms des auteurs** : Florence Tchantague et Loïc Lauréote (liste `AUTEURS` dans `outils/build_epub.py`). Ils apparaissent sur la couverture, la page de titre, le copyright et dans les métadonnées.
 - [ ] **À propos des auteurs** : remplacer les deux `[À COMPLÉTER]` (fonction `page_a_propos` dans `outils/build_epub.py`). Vérifier aussi que « je » dans l’introduction et le mot « autrice » du cahier des charges conviennent à deux auteurs.
 - [ ] **Éditeur** : `[À COMPLÉTER]`, et ISBN (facultatif).
-- [ ] **Couverture** : la couverture actuelle est **provisoire** (typographique, bleu et orange, 1600 × 2560, JPEG). Il faut la remplacer par une version professionnelle.
+- [x] **Couverture** : illustrée et africanisée (scène de maquis « Chez Maman Akossiwa », bandes kente, wax). Générée par `outils/couverture.py` et `outils/illustration.py`. À faire relire par les auteurs ; une illustratrice locale peut la remplacer plus tard.
 
 ## Passages [À VÉRIFIER] (17 mentions)
 - Introduction : 2 mentions. Elles expliquent seulement le principe de la mention, rien à vérifier.
@@ -32,7 +32,8 @@
 - Le livre compte **32 249 mots**, texte seul. Les chapitres 2 (2 457 mots) et 8 (2 407 mots) sont un peu sous la cible de 2 500. Les autres chapitres sont entre 2 560 et 2 998 mots.
 
 ## PDF
-- `gerer-et-rentabiliser-son-bar-resto.pdf` (A5, 209 pages) est généré depuis l’EPUB avec `python3 outils/build_pdf.py`. Il faut le relancer après chaque nouvel EPUB. Chaque partie (introduction, chapitres, annexes, à propos) commence en haut d’une page de droite. Des pages blanches sont donc ajoutées. « À toi de jouer » et chaque annexe commencent sur une nouvelle page.
+- Tous les fichiers d’impression et Kindle sont dans `publication/` (voir `publication/README.md`). Broché KDP 8 × 10 po, 174 pages. Relancer `outils/build_epub.py` puis `outils/build_pdf.py` après chaque modification du texte : **l’épaisseur de la tranche dépend du nombre de pages**, la couverture doit donc être régénérée.
+- Avant de publier : commander une **épreuve imprimée** sur KDP et vérifier les fiches à remplir, la tranche et les couleurs.
 
 ## Couleurs
 - Palette : titres et bordures en bleu (#1F5FA8) et orange (#D9661F). Dans l’EPUB, aucun fond n’est imposé et le mode nuit reste lisible. À tester sur une vraie liseuse en mode nuit. Dans le PDF, les encadrés ont un fond très clair.
