@@ -51,7 +51,7 @@ Donne cette tâche à une personne précise chaque jour. Quand tout le monde doi
 
 > **ATTENTION**
 >
-> Il existe des règles officielles d’hygiène pour les lieux où l’on sert à manger et à boire. Elles changent selon les pays et les villes. Renseigne-toi pour savoir lesquelles s’appliquent à ton bar-resto. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+> Il existe des règles officielles d’hygiène pour les lieux où l’on sert à manger et à boire. Elles changent selon les pays et les villes. Renseigne-toi pour savoir lesquelles s’appliquent à ton bar-resto : demande à la mairie ou aux services d’hygiène.
 
 ## Conserver au froid sans gaspiller
 
@@ -64,7 +64,7 @@ Le congélateur et le réfrigérateur sont tes alliés. Mais ils ne servent à r
 
 Le meilleur conseil reste simple : n’achète pas trop. Si tu achètes de la viande pour une semaine, elle reste longtemps au congélateur. Une seule coupure longue peut tout abîmer.
 
-Akossiwa a changé sa façon d’acheter. Avant, elle achetait sa viande pour toute la semaine le lundi. Maintenant, elle achète deux fois : le lundi pour la semaine, et le vendredi pour le week-end. Si le courant coupe, elle risque moins de choses à la fois.
+Akossiwa a changé sa façon d’acheter. Avant, elle achetait sa viande pour toute la semaine le lundi. Maintenant, elle achète deux fois : le lundi pour la semaine, et le jeudi pour le week-end. Si le courant coupe, elle risque moins de choses à la fois.
 
 ## Pendant les coupures : la glacière et les glaçons
 
@@ -208,7 +208,7 @@ Garde près de la cuisine un extincteur, ou au moins un seau plein de sable. Mon
 
 Si l’huile prend feu dans la poêle, ne jette jamais d’eau dessus. L’eau fait exploser l’huile brûlante. Couvre la poêle avec un couvercle ou un linge mouillé bien essoré, et coupe le feu. Le sable marche aussi.
 
-Si tu as un extincteur, demande au vendeur de te montrer comment l’utiliser. Fais-le vérifier comme il te l’indique. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Si tu as un extincteur, demande au vendeur de te montrer comment l’utiliser. Fais-le vérifier comme il te l’indique.
 
 ## La sécurité du lieu et de la caisse le soir
 
@@ -216,7 +216,7 @@ La fermeture est un moment fragile. Tout le monde est fatigué. La caisse est pl
 
 - Ne compte pas l’argent devant les derniers clients. Fais-le portes fermées.
 - Ne garde pas tout l’argent de la journée dans la caisse. Mets une partie de côté plusieurs fois dans la soirée.
-- Ne rentre pas seule tard avec une grosse somme. Fais-toi accompagner, ou dépose une partie par T-Money ou Moov Money avant de partir. Vérifie les frais auprès de ton opérateur. [À VÉRIFIER AUPRÈS DE TON OPÉRATEUR]
+- Ne rentre pas seule tard avec une grosse somme. Fais-toi accompagner, ou dépose une partie par T-Money ou Moov Money avant de partir. Vérifie les frais auprès de ton opérateur.
 - Ferme les casiers et la réserve avec un cadenas.
 - Fais le tour : gaz fermé, braises éteintes, fenêtres fermées.
 
