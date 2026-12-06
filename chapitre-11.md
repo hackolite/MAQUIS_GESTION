@@ -68,7 +68,7 @@ Et ce n’est pas tout. Il faut payer un deuxième loyer, du nouveau matériel, 
 
 > **ATTENTION**
 >
-> Un deuxième local peut manger ce que ton premier bar gagne. Avant d’y penser, ton premier bar doit tourner tout seul plusieurs mois, avec un cahier propre et des fuites bouchées. Pour les autorisations d’un nouveau local : [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS].
+> Un deuxième local peut manger ce que ton premier bar gagne. Avant d’y penser, ton premier bar doit tourner tout seul plusieurs mois, avec un cahier propre et des fuites bouchées. Pour les autorisations d’un nouveau local, renseigne-toi d’abord à la mairie.
 
 ## Grandir d’abord dans ton propre bar
 

@@ -53,9 +53,9 @@ PROMESSES = [
     "grandir pas à pas, sans te mettre en danger.",
 ]
 AVEC = (
-    "Je suis Florence Tchantague, gérante du restaurant «\u00a0L’Essence des Saveurs\u00a0». "
+    "Je suis Florence Tchantague, gérante du restaurant L’Essence des Saveurs à Lomé. "
     "Dans ce guide, je partage avec toi ce que le terrain m’a appris. Tu suivras "
-    "Maman Akossiwa, gérante d’un bar-resto à Lomé, semaine après semaine : "
+    "Maman Akossiwa, gérante d’un bar-resto, semaine après semaine : "
     "des calculs simples, 66 exercices corrigés et 4 fiches à recopier."
 )
 SLOGAN = "Réussis ton bar-resto et construis ton avenir !"

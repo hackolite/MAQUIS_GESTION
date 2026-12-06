@@ -223,7 +223,7 @@ Quand ça arrive, tu as plusieurs choix :
 - attendre quelques semaines si la hausse semble courte ;
 - monter ton prix si la hausse dure.
 
-Ne monte pas ton prix pour une hausse d’une seule semaine. Mais ne reste pas sans rien faire pendant six mois, comme Akossiwa l’a fait.
+Ne monte pas ton prix pour une hausse d’une seule semaine. Mais ne reste pas sans rien faire pendant des années, comme Akossiwa l’a fait.
 
 > **À RETENIR**
 >

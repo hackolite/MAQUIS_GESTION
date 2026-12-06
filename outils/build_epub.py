@@ -25,7 +25,16 @@ SOUS_TITRE = (
 )
 AUTEURS = ["Florence Tchantague", "Loïc Lauréote"]
 AUTRICE = " et ".join(AUTEURS)
-EDITEUR = "[À COMPLÉTER]"
+BIOGRAPHIES = [
+    "Florence Tchantague incarne une jeune génération togolaise dynamique. "
+    "À la tête du restaurant L’Essence des Saveurs à Lomé, elle partage au "
+    "quotidien son expérience d’entrepreneure.",
+    "Loïc Lauréote est Martiniquais, profondément attaché à l’Afrique, et "
+    "partage son temps entre Paris, Lomé et Fort-de-France. Chef de projet IA "
+    "et Data, il accompagne la jeunesse togolaise dans l’appropriation du "
+    "numérique depuis plusieurs années, avec un intérêt marqué pour l’usage "
+    "de la data afin d’améliorer l’expérience client.",
+]
 ANNEE = "2026"
 DESCRIPTION = (
     "Un guide pratique, chaleureux et sans jargon pour les femmes qui "
@@ -341,8 +350,6 @@ def page_copyright() -> str:
         f"<p>{SOUS_TITRE}</p>\n"
         f"<p>© {ANNEE} {AUTRICE}. Tous droits réservés.</p>\n"
         f"<p>Première édition, {ANNEE}.</p>\n"
-        f"<p>Éditeur : {EDITEUR}</p>\n"
-        "<p>[ISBN : facultatif]</p>\n"
         "</section>"
     )
     return xhtml("Droits d’auteur", corps)
@@ -383,7 +390,8 @@ def page_a_propos() -> str:
         "<section>\n"
         "<h1>À propos des auteurs</h1>\n"
         + "".join(
-            f"<p><strong>{a}</strong></p>\n<p>[À COMPLÉTER]</p>\n" for a in AUTEURS
+            f"<p><strong>{a}</strong></p>\n<p>{html.escape(bio)}</p>\n"
+            for a, bio in zip(AUTEURS, BIOGRAPHIES)
         )
         + "</section>"
     )
@@ -499,10 +507,10 @@ def ecrire_epub(sortie, fichiers, spine, couverture):
         + "".join(
             f'<dc:creator id="auteur{i}">{html.escape(a)}</dc:creator>\n'
             f'<meta refines="#auteur{i}" property="role" scheme="marc:relators">aut</meta>\n'
+            f'<meta refines="#auteur{i}" property="display-seq">{i}</meta>\n'
             for i, a in enumerate(AUTEURS, 1)
         )
         + "<dc:language>fr</dc:language>\n"
-        f"<dc:publisher>{html.escape(EDITEUR)}</dc:publisher>\n"
         f"<dc:date>{ANNEE}</dc:date>\n"
         f"<dc:description>{html.escape(DESCRIPTION)}</dc:description>\n"
         f"{sujets}"

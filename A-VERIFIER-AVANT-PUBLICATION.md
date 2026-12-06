@@ -2,20 +2,13 @@
 
 ## À compléter
 - [x] **Noms des auteurs** : Florence Tchantague et Loïc Lauréote (liste `AUTEURS` dans `outils/build_epub.py`). Ils apparaissent sur la couverture, la page de titre, le copyright et dans les métadonnées.
-- [ ] **À propos des auteurs** : remplacer les deux `[À COMPLÉTER]` (fonction `page_a_propos` dans `outils/build_epub.py`). Vérifier aussi que « je » dans l’introduction et le mot « autrice » du cahier des charges conviennent à deux auteurs.
-- [ ] **Quatrième de couverture** : vérifier le texte de présentation « Je suis Florence Tchantague, gérante du restaurant « L’Essence des Saveurs »… » (constante `AVEC` dans `outils/couverture.py`).
-- [ ] **Éditeur** : `[À COMPLÉTER]`, et ISBN (facultatif).
+- [x] **À propos des auteurs** : biographies des deux auteurs (liste `BIOGRAPHIES` dans `outils/build_epub.py`).
+- [x] **Quatrième de couverture** : présentation de Florence Tchantague (constante `AVEC` dans `outils/couverture.py`).
+- [x] **Éditeur / ISBN** : aucune mention dans le livre (publication en auto-édition KDP, ISBN gratuit attribué par KDP pour le broché). Dans KDP, saisir les auteurs dans cet ordre, au caractère près : 1. Prénom « Florence », nom « Tchantague » ; 2. Prénom « Loïc », nom « Lauréote ». Identique pour l’ebook et le broché.
 - [x] **Couverture** : illustrée et africanisée (scène de maquis « Chez Maman Akossiwa », bandes kente, wax). Générée par `outils/couverture.py` et `outils/illustration.py`. À faire relire par les auteurs ; une illustratrice locale peut la remplacer plus tard.
 
-## Passages [À VÉRIFIER] (17 mentions)
-- Introduction : 2 mentions. Elles expliquent seulement le principe de la mention, rien à vérifier.
-- Chapitre 3 : 1 mention.
-- Chapitre 6 : 3 mentions (règles d’hygiène).
-- Chapitre 7 : 1 mention (frais d’argent mobile).
-- Chapitre 8 : 1 mention (salaire minimum, déclaration des employées).
-- Chapitre 9 : 1 mention (frais d’argent mobile).
-- Chapitre 10 : 7 mentions (autorisations, impôts, taxes, microfinance).
-- Chapitre 11 : 1 mention (autorisations pour un nouveau local).
+## Règles officielles (anciennes mentions [À VÉRIFIER])
+- Les 17 mentions entre crochets ont été remplacées par des phrases normales (« renseigne-toi à la mairie », « vérifie les frais auprès de ton opérateur »). Aucun texte entre crochets ne doit rester dans le livre : KDP refuse les manuscrits qui semblent inachevés.
 
 ## Chiffres à valider (aucun ne contredit le fil rouge)
 - Les prix sont-ils réalistes aujourd’hui à Lomé ? Grande bière 650 / 1 000 FCFA, casier 7 800 FCFA, poulet 4 000 FCFA, congélateur 240 000 FCFA.

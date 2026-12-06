@@ -251,7 +251,7 @@ Prends le temps de réfléchir avant de lire la réponse.
 
 > **RÉPONSE**
 >
-> Tu la félicites d’avoir regardé les prix. Puis tu lui expliques que les tomates s’abîment vite. Vous achetez pour un ou deux jours, peut-être un peu plus que d’habitude. Le reste, vous le rachèterez jeudi. Des tomates jetées ne font gagner rien du tout.
+> Tu la félicites d’avoir regardé les prix. Puis tu lui expliques que les tomates s’abîment vite. Vous achetez pour un ou deux jours, peut-être un peu plus que d’habitude. Le reste, vous le rachèterez jeudi. Des tomates jetées ne font rien gagner du tout.
 
 Voici la dernière situation.
 
