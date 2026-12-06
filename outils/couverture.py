@@ -134,8 +134,7 @@ def _face(x, y, w, h, fp):
           color:#FFFFFF; border:{0.5 * u}in solid {ill.OR}; border-radius:{4 * u}in;
           padding:{0.9 * u}in {4 * u}in; font-size:{2.7 * u}in; font-weight:500;
           letter-spacing:0.01em">
-      <span style="color:{ill.OR}">—</span>&#160; {auteurs} &#160;<span
-        style="color:{ill.OR}">—</span></span>
+      {auteurs}</span>
   </div>
   <img src="file://{toque}" style="position:absolute; left:{4.5 * u}in;
        top:{fp + haut_kente + 6.5 * u}in; width:{15 * u}in; height:{15 * u}in;
