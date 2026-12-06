@@ -53,9 +53,9 @@ PROMESSES = [
     "grandir pas à pas, sans te mettre en danger.",
 ]
 AVEC = (
-    "Tu suis Maman Akossiwa, gérante d’un bar-resto de 8 tables à Lomé, "
-    "semaine après semaine. Des mots simples, des calculs pas à pas, "
-    "66 exercices corrigés et 4 fiches à recopier dans ton cahier."
+    "Je suis Florence Tchantague, gérante du restaurant L’Essence des Saveurs "
+    "à Lomé. Avec Maman Akossiwa, je te guide semaine après semaine : "
+    "66 exercices corrigés et 4 fiches à recopier."
 )
 
 

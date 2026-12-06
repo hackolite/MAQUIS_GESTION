@@ -206,7 +206,7 @@ Tu vends de l’alcool. C’est ton travail, et c’est un travail honnête. Mai
 - Tu ne pousses pas un client à boire plus qu’il ne veut.
 - Tu gardes toujours de l’eau fraîche en stock.
 
-Les règles sur la vente d’alcool changent selon les pays et les villes. Renseigne-toi sur l’âge et les horaires autorisés [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS].
+Les règles sur la vente d’alcool changent selon les pays et les villes. Renseigne-toi sur l’âge et les horaires autorisés auprès de ta mairie.
 
 Un bar-resto où on boit sans bagarre, c’est un bar-resto où les familles reviennent. La vente responsable protège tes clients, et elle protège aussi ton commerce.
 

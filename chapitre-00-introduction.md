@@ -224,9 +224,9 @@ Après chaque exercice, il y a une **réponse**. Essaie d’abord seule. Puis li
 
 C’est tout. Pas besoin d’ordinateur. Pas besoin de diplôme.
 
-### Les mentions [À VÉRIFIER]
+### Les règles officielles
 
-Parfois, tu verras la mention [À VÉRIFIER]. Elle apparaît quand on parle de papiers, d’impôts, de règles d’hygiène ou de frais de transfert d’argent. Ces règles changent selon les pays, les villes et les opérateurs. Dans ce cas, renseigne-toi auprès de ta mairie, des services compétents ou de ton opérateur.
+Ce livre parle parfois de papiers, d’impôts, de règles d’hygiène ou de frais de transfert d’argent. Ces règles changent selon les pays, les villes et les opérateurs. Pour ces sujets, renseigne-toi toujours auprès de ta mairie, des services compétents ou de ton opérateur.
 
 > **À RETENIR**
 >
@@ -238,7 +238,7 @@ Tu n’as pas besoin d’avoir fait de longues études pour gérer ton bar-resto
 
 Tu n’as pas besoin de tout changer d’un coup. Une petite habitude, tenue chaque jour, vaut mieux qu’un grand plan oublié au bout d’une semaine.
 
-Je ne te promets pas des miracles. Je te promets une chose simple : savoir où va ton argent. Quand tu sais où il va, tu peux décider. Tu reprends le contrôle.
+Je ne te promets pas de miracles. Je te promets une chose simple : savoir où va ton argent. Quand tu sais où il va, tu peux décider. Tu reprends le contrôle.
 
 Ton bar-resto est déjà plein. Maintenant, on va faire en sorte qu’il remplisse aussi ta poche.
 

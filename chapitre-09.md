@@ -169,7 +169,7 @@ Garde ton téléphone de travail bien rechargé en batterie. Note chaque paiemen
 
 ### Les frais de transfert
 
-Envoyer ou retirer de l’argent par téléphone peut coûter des frais. Ces frais changent selon l’opérateur et le montant. Vérifie les frais auprès de ton opérateur. [À VÉRIFIER AUPRÈS DE TON OPÉRATEUR]
+Envoyer ou retirer de l’argent par téléphone peut coûter des frais. Ces frais changent selon l’opérateur et le montant. Vérifie les frais auprès de ton opérateur.
 
 Si les frais sont importants pour toi, tu peux en tenir compte dans ton prix de livraison. Mais calcule-le avant, pas au moment de la commande.
 

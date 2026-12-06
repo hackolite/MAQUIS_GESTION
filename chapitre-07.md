@@ -142,7 +142,7 @@ De plus en plus de clients paient avec T-Money ou Moov Money. C’est pratique 
 
 Un client qui montre son écran, ce n’est pas une preuve. Seul le message reçu sur ton téléphone compte.
 
-Il peut y avoir des frais quand tu reçois ou retires de l’argent. Vérifie les frais auprès de ton opérateur [À VÉRIFIER AUPRÈS DE TON OPÉRATEUR].
+Il peut y avoir des frais quand tu reçois ou retires de l’argent. Vérifie les frais auprès de ton opérateur.
 
 > **ATTENTION**
 >
@@ -166,7 +166,7 @@ Si tu as plus de monde, la règle reste la même. Une personne, un rôle. Expliq
 
 La règle d’or du rush : chaque fois qu’Ama pose quelque chose sur une table, elle encaisse tout de suite.
 
-Elle ne dit pas « on fera les comptes à la fin ». À la fin d’un match, les clients sont nombreux, pressés, parfois fâchés si leur équipe a perdu. Certains partent sans payer, souvent sans faire exprès.
+Elle ne dit pas « on fera les comptes à la fin ». À la fin d’un match, les clients sont nombreux, pressés, parfois fâchés si leur équipe a perdu. Certains partent sans payer, souvent sans le faire exprès.
 
 - Ama pose les bouteilles, elle prend l’argent.
 - Elle apporte la monnaie de la caisse, si besoin.
@@ -201,7 +201,7 @@ Le match est fini. La salle se vide. C’est le moment où il faut rester attent
 
 ## Ce qui a changé pour Maman Akossiwa
 
-Akossiwa a appliqué sa méthode au match suivant, un soir de semaine. La carte était courte, le charbon prêt, la monnaie comptée, le téléphone allumé. Ama encaissait à chaque table. Personne n’est parti faute d’attendre.
+Akossiwa a appliqué sa méthode au match suivant, un soir de semaine. La carte était courte, le charbon prêt, la monnaie comptée, le téléphone allumé. Ama encaissait à chaque table. Personne n’est parti à force d’attendre.
 
 Avant, un soir de match en semaine lui rapportait environ 70 000 FCFA. Après, environ 110 000 FCFA.
 

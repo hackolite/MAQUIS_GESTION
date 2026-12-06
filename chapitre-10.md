@@ -32,19 +32,19 @@ Je vais plutôt te dire quelles questions poser, et à qui.
 
 ### Les autorisations pour ouvrir et vendre des boissons
 
-Pour tenir un bar-resto, il faut en général une autorisation pour ouvrir ton commerce. Pour vendre de l’alcool, il peut y avoir une autorisation en plus. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Pour tenir un bar-resto, il faut en général une autorisation pour ouvrir ton commerce. Pour vendre de l’alcool, il peut y avoir une autorisation en plus.
 
-Va à la mairie de ta commune. Demande quels papiers il te faut pour ton activité. Demande aussi combien de temps chaque papier est valable. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Va à la mairie de ta commune. Demande quels papiers il te faut pour ton activité. Demande aussi combien de temps chaque papier est valable.
 
-Vendre de l’alcool, c’est aussi une responsabilité. Ne sers jamais d’alcool aux mineurs. Les règles sur les heures et la vente d’alcool peuvent exister dans ta ville. Renseigne-toi. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Vendre de l’alcool, c’est aussi une responsabilité. Ne sers jamais d’alcool aux mineurs. Les règles sur les heures et la vente d’alcool peuvent exister dans ta ville. Renseigne-toi à la mairie.
 
 ### Les impôts et les taxes locales
 
-Un commerce paie souvent des impôts ou des taxes. Certaines sont payées à l’État, d’autres à la commune. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Un commerce paie souvent des impôts ou des taxes. Certaines sont payées à l’État, d’autres à la commune.
 
-Va au bureau des impôts le plus proche. Explique ton activité simplement : « Je tiens un bar-resto de 8 tables. » Demande ce que tu dois payer, quand, et comment. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+Va au bureau des impôts le plus proche. Explique ton activité simplement : « Je tiens un bar-resto de 8 tables. » Demande ce que tu dois payer, quand, et comment.
 
-La chambre de commerce peut aussi t’expliquer les démarches pour les petits commerces. Parfois, elle aide les femmes qui tiennent un commerce. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+La chambre de commerce peut aussi t’expliquer les démarches pour les petits commerces. Parfois, elle aide les femmes qui tiennent un commerce.
 
 ### Comment bien te renseigner
 
@@ -56,7 +56,7 @@ La chambre de commerce peut aussi t’expliquer les démarches pour les petits c
 
 > **ATTENTION**
 >
-> Ce livre ne remplace pas les services officiels. Pour les autorisations, les impôts et les taxes, la bonne réponse est au bureau. Va à la mairie, aux impôts ou à la chambre de commerce. [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]
+> Ce livre ne remplace pas les services officiels. Pour les autorisations, les impôts et les taxes, la bonne réponse est au bureau. Va à la mairie, aux impôts ou à la chambre de commerce.
 
 ## Reconnaître un prêt qui étouffe
 

@@ -186,7 +186,7 @@ Note le repas du personnel dans ton cahier, dans les sorties. C’est de l’arg
 
 Employer quelqu’un, ce n’est pas seulement une affaire entre toi et elle. Il existe des règles sur le salaire minimum. Il existe aussi des règles pour déclarer tes employées. Ces règles changent selon les pays et avec le temps.
 
-Renseigne-toi sur le salaire minimum et sur la façon de déclarer tes employées [À VÉRIFIER AVEC LA MAIRIE / LES SERVICES COMPÉTENTS]. Vérifie que ta paie respecte ces règles. Si tu ne sais pas, demande avant d’avoir un problème.
+Renseigne-toi sur le salaire minimum et sur la façon de déclarer tes employées auprès des services compétents. Vérifie que ta paie respecte ces règles. Si tu ne sais pas, demande avant d’avoir un problème.
 
 ## Ce qui a changé pour Maman Akossiwa
 
